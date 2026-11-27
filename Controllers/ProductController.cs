@@ -4,6 +4,7 @@ namespace WebApplication1.Controllers
 {
     public class ProductController : Controller
     {
+        [Route("Product")]
         public IActionResult Index()
         {
             return new ContentResult
@@ -24,5 +25,35 @@ namespace WebApplication1.Controllers
 
             return View(products);
         }
+
+        [HttpGet("status/{id:int}")]
+        public IActionResult GetProductById(int id)
+        {
+            if (id < 0)
+            {
+                return BadRequest("Invalid product ID.");
+            }
+            else if (id == 0)
+            {
+                return RedirectToAction("GetProducts");
+            }
+            else if (id > 3)
+            {
+                return NotFound($"Product with ID {id} not found.");
+            }
+            var product = new Product { ID = id, Name = $"Product {id}" };
+            return Json(product);
+        }
+
+
+        [HttpGet("File")]
+        public IActionResult DownloadFile()
+        {
+            var file = System.IO.File.ReadAllBytes("wwwroot/img/laptop.jpg");
+            return File(file, "application/jpg", "laptop.jpg");
+        }
+
+
+
     }
 }

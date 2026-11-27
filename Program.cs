@@ -1,3 +1,5 @@
+using WebApplication1.Middleware;
+
 namespace WebApplication1
 {
     public class Program
@@ -6,18 +8,31 @@ namespace WebApplication1
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
+
+            app.UseMiddleware<CustomMiddleware>();
+
+            app.Use(async (context, next) =>
+            {
+                Console.WriteLine($"1st middleware Request: {context.Request.Path}");
+                await next(context);
+                Console.WriteLine("Response sent.");
+            });
+
+            app.Use(async (context, next) =>
+            {
+                Console.WriteLine($"2nd middleware Request: {context.Request.Path}");
+                await next(context);
+                Console.WriteLine("Response sent.");
+            });
 
             app.UseHttpsRedirection();
             app.UseRouting();
