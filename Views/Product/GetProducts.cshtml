@@ -1,0 +1,11 @@
+﻿@model IEnumerable<Product>
+
+<h1>All Products</h1>
+
+<ul>
+    @foreach (var product in Model)
+    {
+        <li>@product.ID- @product.Name</li>
+    }
+</ul>
+
