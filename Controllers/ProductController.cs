@@ -52,8 +52,16 @@ namespace WebApplication1.Controllers
             var file = System.IO.File.ReadAllBytes("wwwroot/img/laptop.jpg");
             return File(file, "application/jpg", "laptop.jpg");
         }
+        //baseUrl/Product/Search?id=1&name=John&age=30
+        //public IActionResult Search([FromQuery] int id, [FromQuery] string name, [FromQuery] int age)
+        //{
+        //    return Content($"Search Results: ID = {id}, Name = {name}, Age = {age}");
+        //}
 
-
+        public IActionResult Search(Filter filter)
+        {
+            return Content($"Search Results: ID = {filter.ID}, Name = {filter.Name}, Age = {filter.Age}");
+        }
 
     }
 }
